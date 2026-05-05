@@ -1,0 +1,22 @@
+{
+  "name": "fantasy-pedia",
+  "version": "0.1.0",
+  "description": "子供のためのファンタジー図鑑",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/scripts/seed.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.3.0",
+    "csv-parse": "^5.5.6",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "multer": "^2.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

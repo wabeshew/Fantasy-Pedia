@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>かんりがめん | ファンタジーずかん</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="site">
+      <h1>ファンタジーずかん</h1>
+      <nav class="nav">
+        <a href="/">ずかん</a>
+        <a href="/admin.html">かんりがめん</a>
+      </nav>
+    </header>
+    <main>
+      <section class="section">
+        <h2 id="form-title">あたらしいキャラクターを ついか</h2>
+        <form id="creature-form" class="creature-form">
+          <input type="hidden" name="id" />
+          <div class="row">
+            <label>なまえ
+              <input name="name" required placeholder="例: ぴかりゅう" />
+            </label>
+            <label>しゅぞく
+              <input name="species" required placeholder="例: ドラゴン" list="species-list" />
+              <datalist id="species-list"></datalist>
+            </label>
+          </div>
+          <label>せつめい
+            <textarea name="description" rows="3" placeholder="特徴や見た目など"></textarea>
+          </label>
+          <div class="row">
+            <label>すみか
+              <input name="habitat" placeholder="例: 雲のうえの城" />
+            </label>
+            <label>とくしゅのうりょく
+              <input name="ability" placeholder="例: いなずまをだす" />
+            </label>
+          </div>
+          <div class="row">
+            <label>すきなたべもの
+              <input name="favorite_food" placeholder="例: にじいろのくだもの" />
+            </label>
+            <label>せいかく
+              <input name="personality" placeholder="例: やさしくてゆうかん" />
+            </label>
+          </div>
+          <label>がぞうのパス
+            <input name="image_path" placeholder="/images/generated/xxx.png または空でOK" />
+          </label>
+          <div class="button-row">
+            <button type="submit" class="primary" id="submit-btn">ほぞん</button>
+            <button type="button" class="secondary" id="generate-btn">画像をAIで生成</button>
+            <button type="button" class="secondary" id="reset-btn" hidden>キャンセル</button>
+          </div>
+          <div id="form-message"></div>
+        </form>
+      </section>
+
+      <section class="section">
+        <h2>CSV で まとめて とうろく</h2>
+        <p style="color:var(--muted); margin-top:0;">
+          ヘッダー行に <code>name, species, description, habitat, ability, favorite_food, personality, image_path</code>
+          (または日本語: 名前, 種族, 説明, 生息地, 特殊能力, 好物, 性格, 画像) を指定。<code>name</code> と <code>species</code> は必須です。
+        </p>
+        <form id="csv-form" enctype="multipart/form-data">
+          <input type="file" name="file" accept=".csv,text/csv" required />
+          <button type="submit" class="primary">アップロード</button>
+        </form>
+        <div id="csv-message"></div>
+      </section>
+
+      <section class="section">
+        <h2>とうろくずみ いちらん</h2>
+        <table class="admin-table">
+          <thead>
+            <tr><th></th><th>なまえ</th><th>しゅぞく</th><th></th></tr>
+          </thead>
+          <tbody id="admin-list"></tbody>
+        </table>
+      </section>
+    </main>
+    <script src="/admin.js" type="module"></script>
+  </body>
+</html>

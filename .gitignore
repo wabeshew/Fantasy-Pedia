@@ -1,0 +1,9 @@
+node_modules/
+.env
+data/fantasy.db
+data/fantasy.db-journal
+data/fantasy.db-shm
+data/fantasy.db-wal
+public/images/generated/
+*.log
+.DS_Store
