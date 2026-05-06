@@ -4,11 +4,11 @@ import { parseCreatureCsv } from '@/lib/csv';
 
 export const dynamic = 'force-dynamic';
 
-export async function POST(req) {
+export async function POST(req: Request) {
   try {
     const formData = await req.formData();
     const file = formData.get('file');
-    if (!file || typeof file === 'string') {
+    if (!(file instanceof File)) {
       return NextResponse.json(
         { error: 'CSV ファイルが必要です' },
         { status: 400 },
@@ -21,7 +21,7 @@ export async function POST(req) {
       try {
         created.push(createCreature(row));
       } catch (err) {
-        errors.push(`${row.name}: ${err.message}`);
+        errors.push(`${row.name}: ${(err as Error).message}`);
       }
     }
     return NextResponse.json({
@@ -30,6 +30,9 @@ export async function POST(req) {
       creatures: created,
     });
   } catch (err) {
-    return NextResponse.json({ error: err.message }, { status: 400 });
+    return NextResponse.json(
+      { error: (err as Error).message },
+      { status: 400 },
+    );
   }
 }

@@ -4,7 +4,9 @@ import { generateCreatureImage } from '@/lib/gemini';
 
 export const dynamic = 'force-dynamic';
 
-export async function POST(_req, { params }) {
+type RouteContext = { params: Promise<{ id: string }> };
+
+export async function POST(_req: Request, { params }: RouteContext) {
   try {
     const { id } = await params;
     const creature = getCreature(Number(id));
@@ -15,6 +17,9 @@ export async function POST(_req, { params }) {
     const updated = updateCreature(creature.id, { image_path: imagePath });
     return NextResponse.json(updated);
   } catch (err) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json(
+      { error: (err as Error).message },
+      { status: 500 },
+    );
   }
 }

@@ -1,12 +1,19 @@
 import './globals.css';
 import Link from 'next/link';
+import type { Metadata, Viewport } from 'next';
+import type { ReactNode } from 'react';
 
-export const metadata = {
+export const metadata: Metadata = {
   title: 'ファンタジーずかん',
   description: '子供のためのファンタジー図鑑',
 };
 
-export default function RootLayout({ children }) {
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="ja">
       <body>

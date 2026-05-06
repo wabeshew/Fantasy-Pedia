@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import type { CreatureInput } from './db';
 
 const IMAGE_DIR = path.resolve(process.cwd(), 'public', 'images', 'generated');
 
@@ -13,7 +14,7 @@ function ensureImageDir() {
 const STYLE_PROMPT =
   '子供向けのファンタジー図鑑のイラスト。やわらかな水彩画風で、明るくカラフル、優しい雰囲気。背景はシンプル。キャラクター全体が見えるように描いてください。';
 
-export function buildPrompt(creature) {
+export function buildPrompt(creature: Partial<CreatureInput>): string {
   const lines = [STYLE_PROMPT, '', '【描く対象】'];
   if (creature.name) lines.push(`名前: ${creature.name}`);
   if (creature.species) lines.push(`種族: ${creature.species}`);
@@ -25,7 +26,17 @@ export function buildPrompt(creature) {
   return lines.join('\n');
 }
 
-export async function generateCreatureImage(creature) {
+type GeminiResponse = {
+  candidates?: Array<{
+    content?: {
+      parts?: Array<{ inlineData?: { data: string; mimeType?: string } }>;
+    };
+  }>;
+};
+
+export async function generateCreatureImage(
+  creature: Partial<CreatureInput>,
+): Promise<string> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) {
     throw new Error(
@@ -51,10 +62,10 @@ export async function generateCreatureImage(creature) {
     throw new Error(`Gemini API エラー (${res.status}): ${text}`);
   }
 
-  const data = await res.json();
+  const data = (await res.json()) as GeminiResponse;
   const parts = data?.candidates?.[0]?.content?.parts ?? [];
   const inlinePart = parts.find((p) => p.inlineData?.data);
-  if (!inlinePart) {
+  if (!inlinePart?.inlineData) {
     throw new Error(
       `画像データが返却されませんでした: ${JSON.stringify(data).slice(0, 500)}`,
     );

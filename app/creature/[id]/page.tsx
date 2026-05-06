@@ -4,7 +4,7 @@ import { getCreature } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
-function Row({ label, value }) {
+function Row({ label, value }: { label: string; value: string }) {
   if (!value) return null;
   return (
     <>
@@ -14,7 +14,11 @@ function Row({ label, value }) {
   );
 }
 
-export default async function CreatureDetail({ params }) {
+export default async function CreatureDetail({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
   const { id } = await params;
   const creature = getCreature(Number(id));
   if (!creature) notFound();

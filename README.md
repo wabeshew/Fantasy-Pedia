@@ -1,6 +1,6 @@
 # Fantasy-Pedia
 
-子供のためのファンタジー図鑑。Next.js (App Router) + SQLite で動くローカルアプリで、画像は Gemini で生成します。
+子供のためのファンタジー図鑑。Next.js (App Router, TypeScript) + SQLite で動くローカルアプリで、画像は Gemini で生成します。
 
 ## 必要なもの
 
@@ -32,29 +32,37 @@ npm start
 
 ```
 app/
-  layout.jsx                 全体レイアウト
-  page.jsx                   トップ (一覧 + 種族フィルタ)
-  creature/[id]/page.jsx     詳細ページ
-  admin/page.jsx             管理画面 (クライアントコンポーネント)
+  layout.tsx                 全体レイアウト
+  page.tsx                   トップ (一覧 + 種族フィルタ)
+  creature/[id]/page.tsx     詳細ページ
+  admin/page.tsx             管理画面 (クライアントコンポーネント)
   api/
-    creatures/route.js              GET 一覧 / POST 作成
-    creatures/[id]/route.js         GET / PUT / DELETE
-    creatures/[id]/image/route.js   POST 既存キャラの画像生成
-    creatures/import/route.js       POST CSV 一括登録
-    generate-image/route.js         POST 画像のみ生成
+    creatures/route.ts              GET 一覧 / POST 作成
+    creatures/[id]/route.ts         GET / PUT / DELETE
+    creatures/[id]/image/route.ts   POST 既存キャラの画像生成
+    creatures/import/route.ts       POST CSV 一括登録
+    generate-image/route.ts         POST 画像のみ生成
   globals.css
 lib/
-  db.js                better-sqlite3 データ層
-  gemini.js            Gemini 画像生成
-  csv.js               CSV パーサ (日本語/英語ヘッダ対応)
+  db.ts                better-sqlite3 データ層 (Creature 型を export)
+  gemini.ts            Gemini 画像生成
+  csv.ts               CSV パーサ (日本語/英語ヘッダ対応)
 public/
   images/generated/    生成された画像 (自動作成)
 data/
   fantasy.db           SQLite (自動生成)
   sample.csv           サンプルCSV
 scripts/
-  seed.js              サンプル投入
+  seed.ts              サンプル投入 (tsx で実行)
 ```
+
+## 型チェック
+
+```bash
+npm run typecheck       # tsc --noEmit
+```
+
+`next build` でも型エラーがあると失敗します。
 
 ## 画面
 
