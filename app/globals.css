@@ -71,6 +71,7 @@ main {
   margin-bottom: 1.2rem;
 }
 
+.species-filter a,
 .species-filter button {
   background: var(--card);
   border: 2px solid var(--border);
@@ -80,8 +81,11 @@ main {
   font-size: 0.95rem;
   cursor: pointer;
   font-family: inherit;
+  text-decoration: none;
+  display: inline-block;
 }
 
+.species-filter a.active,
 .species-filter button.active {
   background: var(--primary);
   border-color: var(--primary);
@@ -102,10 +106,12 @@ main {
   transition: transform 0.15s ease;
   display: flex;
   flex-direction: column;
+  color: inherit;
 }
 
 .card:hover {
   transform: translateY(-3px);
+  text-decoration: none;
 }
 
 .card .thumb {
