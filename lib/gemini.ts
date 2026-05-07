@@ -1,15 +1,9 @@
-import fs from 'node:fs';
+import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import type { CreatureInput } from './db';
 
 const IMAGE_DIR = path.resolve(process.cwd(), 'public', 'images', 'generated');
-
-function ensureImageDir() {
-  if (!fs.existsSync(IMAGE_DIR)) {
-    fs.mkdirSync(IMAGE_DIR, { recursive: true });
-  }
-}
 
 const STYLE_PROMPT =
   '子供向けのファンタジー図鑑のイラスト。やわらかな水彩画風で、明るくカラフル、優しい雰囲気。背景はシンプル。キャラクター全体が見えるように描いてください。';
@@ -71,13 +65,13 @@ export async function generateCreatureImage(
     );
   }
 
-  ensureImageDir();
+  await fs.mkdir(IMAGE_DIR, { recursive: true });
   const mimeType = inlinePart.inlineData.mimeType || 'image/png';
   const ext = mimeType.includes('jpeg') ? 'jpg' : 'png';
   const buf = Buffer.from(inlinePart.inlineData.data, 'base64');
   const filename = `${Date.now()}-${crypto.randomBytes(4).toString('hex')}.${ext}`;
   const filePath = path.join(IMAGE_DIR, filename);
-  fs.writeFileSync(filePath, buf);
+  await fs.writeFile(filePath, buf);
 
   return `/images/generated/${filename}`;
 }

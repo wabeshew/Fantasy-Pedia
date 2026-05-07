@@ -149,5 +149,25 @@ function pickColumns(data: Partial<CreatureInput> & Record<string, unknown>): Co
   }
   if (!row.name) throw new Error('name は必須です');
   if (!row.species) throw new Error('species は必須です');
+  row.image_path = validateImagePath(row.image_path);
   return row;
+}
+
+// image_path is rendered as <img src="..."> on the client. Only allow empty
+// or a relative path under /images/ to prevent data:/javascript: schemes,
+// external URLs, and path traversal.
+function validateImagePath(value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) return '';
+  if (!trimmed.startsWith('/images/')) {
+    throw new Error('image_path は /images/ で始まる相対パスのみ指定できます');
+  }
+  if (trimmed.includes('\\')) {
+    throw new Error('image_path に不正な文字が含まれています');
+  }
+  const normalized = path.posix.normalize(trimmed);
+  if (!normalized.startsWith('/images/')) {
+    throw new Error('image_path に不正なパスが指定されました');
+  }
+  return normalized;
 }
